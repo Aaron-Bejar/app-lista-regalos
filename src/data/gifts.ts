@@ -54,7 +54,7 @@ export const gifts: Gift[] = [
     owner: "aaron",
     name: "Mica y carcasa para celular Xiaomi Redmi Note 11",
     note: "Donde lo compren, por favor pidan boleta o comprobante para poder ir a que me coloquen la mica.",
-    images: ["/regalos/harian/mica.jpg", "/regalos/harian/carcasa.png"],
+    images: ["/regalos/harian/mica.webp", "/regalos/harian/carcasa.webp"],
   },
   {
     id: "harian-2",
@@ -62,7 +62,7 @@ export const gifts: Gift[] = [
     name: "Polo deportivo",
     size: "Talla M",
     note: "Parecido al de la imagen, pero en otro color que sea neutro.",
-    images: ["/regalos/harian/polo1.jpeg", "/regalos/harian/poloatras.jpeg"],
+    images: ["/regalos/harian/polo1.webp", "/regalos/harian/poloatras.webp"],
   },
   {
     id: "harian-3",
@@ -70,7 +70,7 @@ export const gifts: Gift[] = [
     name: "Sandalias Hombre Doo Australia",
     size: "Talla 42",
     url: "https://www.falabella.com.pe/falabella-pe/product/883894534/sandalias-hombre/883894540",
-    image: "/regalos/harian/sandalia.png",
+    image: "/regalos/harian/sandalia.webp",
   },
 
   // Regalos de Papito (4 ejemplos)

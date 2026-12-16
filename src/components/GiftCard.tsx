@@ -26,7 +26,7 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#FFFDF9]/15 bg-[#0D291E]/90 shadow-lg backdrop-blur-sm transition-colors hover:border-[#F3D06B]/40">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#FFFDF9]/15 bg-[#0D291E] shadow-lg transition-colors hover:border-[#F3D06B]/40">
       {validImages.length > 1 ? (
         <div className="grid aspect-[16/10] w-full grid-cols-2 gap-2.5 overflow-hidden bg-[#FFFDF9] p-3">
           {validImages.slice(0, 2).map((src, index) => (
@@ -38,6 +38,7 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
                 src={src}
                 alt={`${gift.name} (${index + 1})`}
                 loading="lazy"
+                decoding="async"
                 onError={() => markFailed(src)}
                 className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-[1.03]"
               />
@@ -50,6 +51,7 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
             src={validImages[0]}
             alt={gift.name}
             loading="lazy"
+            decoding="async"
             onError={() => markFailed(validImages[0])}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />

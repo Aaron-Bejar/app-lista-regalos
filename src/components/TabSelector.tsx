@@ -41,7 +41,7 @@ export function TabSelector({
       <div
         role="tablist"
         aria-label="Listas de regalos"
-        className="grid grid-cols-1 gap-2 rounded-2xl border border-[#FFFDF9]/15 bg-[#0D2A1F]/80 p-2 shadow-lg backdrop-blur-md sm:grid-cols-3"
+        className="grid grid-cols-1 gap-2 rounded-2xl border border-[#FFFDF9]/15 bg-[#0D2A1F] p-2 shadow-lg sm:grid-cols-3"
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
