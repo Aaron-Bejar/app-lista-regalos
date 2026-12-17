@@ -22,26 +22,19 @@ export function TabSelector({
 }: TabSelectorProps) {
   const reduceMotion = useReducedMotion();
 
-  const tabs: TabOption[] = [
-    {
-      id: "todos",
-      label: "Todos",
-      count: counts.todos,
-    },
-    ...(Object.keys(owners) as OwnerId[]).map((id) => ({
+  const tabs: TabOption[] = (Object.keys(owners) as OwnerId[]).map((id) => ({
       id,
       label: owners[id].label,
       count: counts[id],
       accent: owners[id].accent,
-    })),
-  ];
+    }));
 
   return (
     <nav aria-label="Selector de listas">
       <div
         role="tablist"
         aria-label="Listas de regalos"
-        className="grid grid-cols-1 gap-2 rounded-2xl border border-[#FFFDF9]/15 bg-[#0D2A1F] p-2 shadow-lg sm:grid-cols-3"
+        className="grid grid-cols-1 gap-2 rounded-2xl border border-[#FFFDF9]/15 bg-[#0D2A1F] p-2 shadow-lg sm:grid-cols-2"
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;

@@ -1,6 +1,6 @@
-import { allListCopy, owners, type OwnerId } from "../data/gifts";
+import { owners, type OwnerId } from "../data/gifts";
 
-export type ListTab = "todos" | OwnerId;
+export type ListTab = OwnerId;
 
 const VALID_OWNER_TABS: readonly OwnerId[] = ["aaron", "abuelo"];
 
@@ -11,16 +11,12 @@ export function parseTabFromSearch(search: string): ListTab {
   if (param && (VALID_OWNER_TABS as readonly string[]).includes(param)) {
     return param as OwnerId;
   }
-  return "todos";
+  return "aaron";
 }
 
 export function buildTabSearchPath(tab: ListTab): string {
   const url = new URL(window.location.href);
-  if (tab === "todos") {
-    url.searchParams.delete("lista");
-  } else {
-    url.searchParams.set("lista", tab);
-  }
+  url.searchParams.set("lista", tab);
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
@@ -29,13 +25,6 @@ export function getHeroContent(tab: ListTab): {
   intro: string;
   accent?: string;
 } {
-  if (tab === "todos") {
-    return {
-      title: allListCopy.title,
-      intro: allListCopy.intro,
-    };
-  }
-
   const owner = owners[tab];
 
   return {

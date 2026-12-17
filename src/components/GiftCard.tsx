@@ -47,7 +47,7 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
               key={src}
               aria-label={`Ampliar imagen de ${gift.name}`}
               onClick={() => setSelectedImage(src)}
-              className="flex h-full w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
+              className="relative flex h-full w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
             >
               <img
                 src={src}
@@ -57,6 +57,9 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
                 onError={() => markFailed(src)}
                 className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-[1.03]"
               />
+              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#0D291E]/85 px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap text-[#FFFDF9] shadow-sm sm:text-xs">
+                Toca para ampliar
+              </span>
             </button>
           ))}
         </div>
@@ -65,7 +68,7 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
           type="button"
           aria-label={`Ampliar imagen de ${gift.name}`}
           onClick={() => setSelectedImage(validImages[0])}
-          className="group/image aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F3D06B]"
+          className="group/image relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F3D06B]"
         >
           <img
             src={validImages[0]}
@@ -75,6 +78,9 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
             onError={() => markFailed(validImages[0])}
             className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover/image:scale-[1.02]"
           />
+          <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#0D291E]/85 px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap text-[#FFFDF9] shadow-sm sm:text-xs">
+            Toca para ampliar
+          </span>
         </button>
       ) : (
         <div

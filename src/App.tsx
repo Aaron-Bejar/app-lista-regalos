@@ -3,7 +3,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/
 import { ChristmasBackdrop } from "./components/ChristmasBackdrop";
 import { GiftCard } from "./components/GiftCard";
 import { TabSelector } from "./components/TabSelector";
-import { gifts, owners, type Gift, type OwnerId } from "./data/gifts";
+import { gifts, type Gift } from "./data/gifts";
 import {
   buildTabSearchPath,
   getHeroContent,
@@ -11,11 +11,9 @@ import {
   type ListTab,
 } from "./utils/giftHelpers";
 
-const OWNER_ORDER: readonly OwnerId[] = ["aaron", "abuelo"];
-
 export function App() {
   const [activeTab, setActiveTab] = useState<ListTab>(() =>
-    typeof window !== "undefined" ? parseTabFromSearch(window.location.search) : "todos"
+    typeof window !== "undefined" ? parseTabFromSearch(window.location.search) : "aaron"
   );
   const reduceMotion = useReducedMotion();
 
@@ -29,7 +27,6 @@ export function App() {
 
   const tabCounts = useMemo<Record<ListTab, number>>(
     () => ({
-      todos: gifts.length,
       aaron: gifts.filter((g) => g.owner === "aaron").length,
       abuelo: gifts.filter((g) => g.owner === "abuelo").length,
     }),
@@ -37,17 +34,8 @@ export function App() {
   );
 
   const giftsInTab = useMemo<Gift[]>(() => {
-    if (activeTab === "todos") return gifts;
     return gifts.filter((gift) => gift.owner === activeTab);
   }, [activeTab]);
-
-  const groupedGifts = useMemo(() => {
-    return OWNER_ORDER.map((ownerId) => ({
-      ownerId,
-      owner: owners[ownerId],
-      items: gifts.filter((gift) => gift.owner === ownerId),
-    })).filter((group) => group.items.length > 0);
-  }, []);
 
   const hero = useMemo(() => getHeroContent(activeTab), [activeTab]);
   const isGrandpaTab = activeTab === "abuelo";
@@ -116,76 +104,19 @@ export function App() {
 
           {/* Lista de regalos */}
           <main className="mt-8">
-            {activeTab === "todos" ? (
-              <div className="space-y-12">
-                {groupedGifts.map(({ ownerId, owner, items }) => {
-                  const isGroupGrandpa = ownerId === "abuelo";
-
-                  return (
-                    <section
-                      key={ownerId}
-                      aria-labelledby={`section-heading-${ownerId}`}
-                    >
-                      <div className="mb-5 flex items-center gap-3 border-b border-[#FFFDF9]/15 pb-3">
-                        <span
-                          aria-hidden="true"
-                          className={`rounded-full ${
-                            isGroupGrandpa ? "h-8 w-2" : "h-7 w-1.5"
-                          }`}
-                          style={{ backgroundColor: owner.accent }}
-                        />
-                        <div>
-                          <h2
-                            id={`section-heading-${ownerId}`}
-                            className={`font-bold tracking-tight text-[#FFFDF9] ${
-                              isGroupGrandpa ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
-                            }`}
-                          >
-                            {owner.label}
-                          </h2>
-                          <p className="text-sm text-[#FFFDF9]/75">
-                            {items.length}{" "}
-                            {items.length === 1 ? "opcion" : "opciones"}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div
-                        className={`grid grid-cols-1 gap-6 ${
-                          isGroupGrandpa
-                            ? "md:grid-cols-2"
-                            : "md:grid-cols-2 lg:grid-cols-3"
-                        }`}
-                      >
-                        {items.map((gift) => (
-                          <GiftCard
-                            key={gift.id}
-                            gift={gift}
-                            comfortableMode={isGroupGrandpa}
-                          />
-                        ))}
-                      </div>
-                    </section>
-                  );
-                })}
-              </div>
-            ) : (
-              <div
-                className={`grid grid-cols-1 ${
-                  isGrandpaTab
-                    ? "gap-7 md:grid-cols-2"
-                    : "gap-6 md:grid-cols-2 lg:grid-cols-3"
-                }`}
-              >
-                {giftsInTab.map((gift) => (
-                  <GiftCard
-                    key={gift.id}
-                    gift={gift}
-                    comfortableMode={isGrandpaTab}
-                  />
-                ))}
-              </div>
-            )}
+            <div
+              className={`grid grid-cols-1 ${
+                isGrandpaTab ? "gap-7 md:grid-cols-2" : "gap-6 md:grid-cols-2 lg:grid-cols-3"
+              }`}
+            >
+              {giftsInTab.map((gift) => (
+                <GiftCard
+                  key={gift.id}
+                  gift={gift}
+                  comfortableMode={isGrandpaTab}
+                />
+              ))}
+            </div>
           </main>
         </div>
       </div>
