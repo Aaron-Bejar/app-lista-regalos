@@ -73,33 +73,20 @@ export const gifts: Gift[] = [
     image: "/regalos/harian/sandalia.webp",
   },
 
-  // Regalos de Papito (4 ejemplos)
+  // Regalos de Papito
   {
     id: "abuelo-1",
     owner: "abuelo",
-    name: "Gorra clasica de algodon respirable",
-    url: "https://www.amazon.com/s?k=cotton+classic+cap",
-    image: "https://picsum.photos/seed/abuelo-cap/720/520",
+    name: "Polo manga larga",
+    size: "Talla L",
+    note: "De preferencia con cuello de camisa y un estilo un poco camisero.",
+    image: "/regalos/papito/polomangalarga.webp",
   },
   {
     id: "abuelo-2",
     owner: "abuelo",
-    name: "Chompa abierta de punto suave con botones",
-    url: "https://www.amazon.com/s?k=mens+button+cardigan+sweater",
-    image: "https://picsum.photos/seed/abuelo-cardigan/720/520",
-  },
-  {
-    id: "abuelo-3",
-    owner: "abuelo",
-    name: "Pantuflas antideslizantes con plantilla acolchada",
-    url: "https://www.amazon.com/s?k=non+slip+cushioned+slippers",
-    image: "https://picsum.photos/seed/abuelo-slippers/720/520",
-  },
-  {
-    id: "abuelo-4",
-    owner: "abuelo",
-    name: "Radio portatil AM/FM con dial grande",
-    url: "https://www.amazon.com/s?k=portable+am+fm+radio+large+dial",
-    image: "https://picsum.photos/seed/abuelo-radio/720/520",
+    name: "Polo camisero",
+    size: "Talla L",
+    image: "/regalos/papito/polocamisero.webp",
   },
 ];

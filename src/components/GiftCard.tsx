@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowSquareOut, Gift as GiftIcon } from "@phosphor-icons/react";
+import { useEffect, useState } from "react";
+import { ArrowSquareOut, Gift as GiftIcon, X } from "@phosphor-icons/react";
 import { type Gift } from "../data/gifts";
 import { OwnerSticker } from "./OwnerSticker";
 
@@ -11,6 +11,7 @@ interface GiftCardProps {
 
 export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const isLarge = comfortableMode || gift.owner === "abuelo";
 
   const candidateImages =
@@ -25,14 +26,28 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
     setFailedSrcs((prev) => ({ ...prev, [src]: true }));
   };
 
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    const closeWithEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedImage(null);
+    };
+
+    window.addEventListener("keydown", closeWithEscape);
+    return () => window.removeEventListener("keydown", closeWithEscape);
+  }, [selectedImage]);
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#FFFDF9]/15 bg-[#0D291E] shadow-lg transition-colors hover:border-[#F3D06B]/40">
       {validImages.length > 1 ? (
         <div className="grid aspect-[16/10] w-full grid-cols-2 gap-2.5 overflow-hidden bg-[#FFFDF9] p-3">
           {validImages.slice(0, 2).map((src, index) => (
-            <div
+            <button
+              type="button"
               key={src}
-              className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-white"
+              aria-label={`Ampliar imagen de ${gift.name}`}
+              onClick={() => setSelectedImage(src)}
+              className="flex h-full w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
             >
               <img
                 src={src}
@@ -42,20 +57,25 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
                 onError={() => markFailed(src)}
                 className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-[1.03]"
               />
-            </div>
+            </button>
           ))}
         </div>
       ) : validImages.length === 1 ? (
-        <div className="aspect-[16/10] w-full overflow-hidden bg-[#081A13]">
+        <button
+          type="button"
+          aria-label={`Ampliar imagen de ${gift.name}`}
+          onClick={() => setSelectedImage(validImages[0])}
+          className="group/image aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F3D06B]"
+        >
           <img
             src={validImages[0]}
             alt={gift.name}
             loading="lazy"
             decoding="async"
             onError={() => markFailed(validImages[0])}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover/image:scale-[1.02]"
           />
-        </div>
+        </button>
       ) : (
         <div
           className="flex aspect-[16/10] w-full items-center justify-center bg-[#081A13]"
@@ -119,6 +139,33 @@ export function GiftCard({ gift, comfortableMode = false }: GiftCardProps) {
           </div>
         )}
       </div>
+
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#03100B]/90 p-4 sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Imagen ampliada de ${gift.name}`}
+          onClick={() => setSelectedImage(null)}
+        >
+          <div className="relative flex max-h-full max-w-full items-center justify-center">
+            <img
+              src={selectedImage}
+              alt={gift.name}
+              className="max-h-[88dvh] max-w-[94vw] object-contain"
+              onClick={(event) => event.stopPropagation()}
+            />
+            <button
+              type="button"
+              aria-label="Cerrar imagen ampliada"
+              onClick={() => setSelectedImage(null)}
+              className="absolute right-2 top-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[#0D291E]/90 text-[#FFFDF9] shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
+            >
+              <X size={24} weight="bold" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
